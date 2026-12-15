@@ -5,7 +5,7 @@ import logo from '../images/logo.png';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
-const navSections = ['home', 'about', 'projects', 'skills', 'contact'];
+const navSections = ['home', 'services', 'projects', 'about', 'skills', 'contact'];
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);

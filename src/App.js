@@ -5,6 +5,7 @@ import NavBar from './components/navBar';
 import Home from './components/home';
 import About from './components/About';
 import Projects from './components/Projects';
+import Services from './components/Services';
 import Skills from './components/Skills';
 import Contact from './components/contact';
 import { useLanguage } from './context/LanguageContext';
@@ -29,15 +30,21 @@ function App() {
           </section>
         </Element>
 
-        <Element name="about">
-          <section id="about">
-            <About />
+        <Element name="services">
+          <section id="services">
+            <Services />
           </section>
         </Element>
 
         <Element name="projects">
           <section id="projects">
             <Projects />
+          </section>
+        </Element>
+
+        <Element name="about">
+          <section id="about">
+            <About />
           </section>
         </Element>
 

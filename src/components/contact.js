@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Mail, Phone, MapPin, Linkedin, ArrowUpRight } from 'lucide-react';
 import SectionHeader from './common/SectionHeader';
+import { WHATSAPP_NUMBER } from '../utils/whatsapp';
 import { useLanguage } from '../context/LanguageContext';
 
 const contactItems = [
@@ -20,7 +21,6 @@ function Contact() {
     const { t } = useLanguage();
     const c = t.contact;
     // 🔒 Configuration depuis les variables d'environnement
-    const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || "212611689213";
 
     const [formData, setFormData] = useState({
         name: '',

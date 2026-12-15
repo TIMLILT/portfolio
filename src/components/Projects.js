@@ -179,7 +179,7 @@ const Projects = () => {
                   {project.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3">
-                  {project.description}
+                  {project.summary || project.description}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-1.5">

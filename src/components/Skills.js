@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Code, Database, Layers, Server, Wrench, Rocket, Lightbulb } from 'lucide-react';
+import { Code, Database, Layers, Server, Wrench, Rocket, Lightbulb, BarChart3 } from 'lucide-react';
 import SectionHeader from './common/SectionHeader';
 import TiltCard from './common/TiltCard';
 import TechSphere from './common/TechSphere';
@@ -34,6 +34,11 @@ const getSkillCategories = ({ categories, terms }) => [
     skills: [terms.cpanel, terms.dns, "SEO", terms.emailing]
   },
   {
+    title: categories.data,
+    icon: BarChart3,
+    skills: ["Excel", "Power BI"]
+  },
+  {
     title: categories.tools,
     icon: Wrench,
     skills: ["Git", "GitHub", "Postman", "Jira", "XAMPP", "VS Code"]
@@ -56,7 +61,7 @@ const Skills = ({ show = true }) => {
   if (!show) return null;
 
   return (
-    <div className="section bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+    <div className="section">
       <div className="container-page">
         <div className="grid lg:grid-cols-2 gap-8 items-center mb-8 lg:mb-4">
           <SectionHeader
