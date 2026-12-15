@@ -9,6 +9,7 @@ import Services from './components/Services';
 import Skills from './components/Skills';
 import Contact from './components/contact';
 import { useLanguage } from './context/LanguageContext';
+import { isFreelanceMode } from './utils/mode';
 
 const footerLinks = [
   { Icon: Github, href: 'https://github.com/TIMLILT', label: 'GitHub' },
@@ -18,6 +19,7 @@ const footerLinks = [
 
 function App() {
   const { t } = useLanguage();
+  const freelance = isFreelanceMode();
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950 transition-colors duration-300">
@@ -30,23 +32,46 @@ function App() {
           </section>
         </Element>
 
-        <Element name="services">
-          <section id="services">
-            <Services />
-          </section>
-        </Element>
+        {freelance && (
+          <Element name="services">
+            <section id="services">
+              <Services />
+            </section>
+          </Element>
+        )}
 
-        <Element name="projects">
-          <section id="projects">
-            <Projects />
-          </section>
-        </Element>
+        {/* Version freelance : les projets avant le parcours ; version neutre : l'ordre d'un CV */}
+        {freelance ? (
+          <>
+            <Element name="projects">
+              <section id="projects">
+                <Projects />
+              </section>
+            </Element>
 
-        <Element name="about">
-          <section id="about">
-            <About />
-          </section>
-        </Element>
+            <Element name="about">
+              <section id="about">
+                <About />
+              </section>
+            </Element>
+
+          </>
+        ) : (
+          <>
+            <Element name="about">
+              <section id="about">
+                <About />
+              </section>
+            </Element>
+
+            <Element name="projects">
+              <section id="projects">
+                <Projects />
+              </section>
+            </Element>
+
+          </>
+        )}
 
         <Element name="skills">
           <section id="skills">

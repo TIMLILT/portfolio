@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowRight, MapPin, Briefcase, MessageCircle } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, MapPin, Briefcase, MessageCircle, Download } from 'lucide-react';
+import CV from '../images/TIMLILT-SIHAM.pdf';
 import { Link } from 'react-scroll';
 import Img1 from '../images/profile.png';
 import { projects } from './Projects';
@@ -8,6 +9,7 @@ import TiltCard from './common/TiltCard';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { whatsappLink } from '../utils/whatsapp';
+import { isFreelanceMode } from '../utils/mode';
 
 // Three.js est chargé à part pour ne pas alourdir le premier affichage
 const HeroScene = lazy(() => import('./three/HeroScene'));
@@ -28,6 +30,7 @@ const Home = () => {
   const reduceMotion = useReducedMotion();
   const { theme } = useTheme();
   const { t } = useLanguage();
+  const freelance = isFreelanceMode();
 
   const stats = [
     { number: `${projects.length}`, label: t.home.stats.projects },
@@ -51,6 +54,7 @@ const Home = () => {
           {/* Texte */}
           <div>
             <motion.div {...fadeUp(0)} className="flex flex-wrap gap-2">
+              {freelance && (
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
@@ -58,6 +62,7 @@ const Home = () => {
                 </span>
                 {t.home.available}
               </span>
+              )}
               <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 px-3 py-1.5 text-sm text-slate-600 dark:text-slate-300">
                 <MapPin size={14} className="text-brand-600 dark:text-brand-400" />
                 {t.home.location}
@@ -78,19 +83,34 @@ const Home = () => {
             </motion.p>
 
             <motion.div {...fadeUp(0.32)} className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={whatsappLink(t.home.startProjectMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                <MessageCircle size={16} />
-                {t.home.startProject}
-              </a>
-              <Link to="projects" smooth duration={500} offset={-64} className="btn-secondary cursor-pointer group">
-                {t.home.viewProjects}
-                <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+              {freelance ? (
+                <>
+                  <a
+                    href={whatsappLink(t.home.startProjectMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                  >
+                    <MessageCircle size={16} />
+                    {t.home.startProject}
+                  </a>
+                  <Link to="projects" smooth duration={500} offset={-64} className="btn-secondary cursor-pointer group">
+                    {t.home.viewProjects}
+                    <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to="projects" smooth duration={500} offset={-64} className="btn-primary cursor-pointer group">
+                    {t.home.viewProjects}
+                    <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                  <a href={CV} download="TIMLILT-SIHAM.pdf" className="btn-secondary">
+                    <Download size={16} />
+                    {t.home.downloadCv}
+                  </a>
+                </>
+              )}
             </motion.div>
 
             <motion.div {...fadeUp(0.4)} className="mt-10 flex items-center gap-2">

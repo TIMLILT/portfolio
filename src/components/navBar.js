@@ -4,8 +4,11 @@ import { Menu, X, Sun, Moon } from 'lucide-react';
 import logo from '../images/logo.png';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
+import { isFreelanceMode } from '../utils/mode';
 
-const navSections = ['home', 'services', 'projects', 'about', 'skills', 'contact'];
+const navSections = isFreelanceMode()
+  ? ['home', 'services', 'projects', 'about', 'skills', 'contact']
+  : ['home', 'about', 'projects', 'skills', 'contact'];
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
