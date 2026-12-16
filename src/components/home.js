@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Github, Linkedin, Mail, ArrowRight, MapPin, Briefcase, MessageCircle, Download } from 'lucide-react';
 import CV from '../images/TIMLILT-SIHAM.pdf';
 import { Link } from 'react-scroll';
-import Img1 from '../images/profile.png';
+import Img1 from '../images/profile.jpg';
 import { projects } from './Projects';
 import TiltCard from './common/TiltCard';
 import { useTheme } from '../context/ThemeContext';
